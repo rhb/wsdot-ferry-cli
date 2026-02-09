@@ -5,13 +5,15 @@ from datetime import datetime, timedelta
 @dataclass
 class Sailing:
     depart_time: datetime
-    arrive_time: datetime
+    arrive_time: datetime | None
     vessel: str
     vessel_id: int
     annotations: list[str] | None = None
 
     @property
-    def duration(self) -> timedelta:
+    def duration(self) -> timedelta | None:
+        if self.arrive_time is None or self.depart_time is None:
+            return None
         return self.arrive_time - self.depart_time
 
 

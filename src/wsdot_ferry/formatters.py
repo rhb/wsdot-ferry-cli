@@ -47,12 +47,12 @@ def format_schedule_table(sailings: list[Sailing]) -> str:
     table.add_column("Notes", style="yellow")
     for s in sailings:
         dur = s.duration
-        minutes = int(dur.total_seconds() // 60)
+        dur_str = f"{int(dur.total_seconds() // 60)} min" if dur else "-"
         notes = "; ".join(s.annotations) if s.annotations else ""
         table.add_row(
             format_time_12hr(s.depart_time),
-            format_time_12hr(s.arrive_time),
-            f"{minutes} min",
+            format_time_12hr(s.arrive_time) if s.arrive_time else "-",
+            dur_str,
             s.vessel,
             notes,
         )
