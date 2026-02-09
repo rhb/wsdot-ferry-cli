@@ -1,0 +1,108 @@
+{
+  "ScheduleID": 194,
+  "ScheduleName": "Winter 2026",
+  "ScheduleSeason": 3,
+  "SchedulePDFUrl": "http://www.wsdot.wa.gov/ferries/pdf/2025Winter.pdf",
+  "ScheduleStart": "/Date(1766908800000-0800)/",
+  "ScheduleEnd": "/Date(1774076400000-0700)/",
+  "AllRoutes": [
+    9
+  ],
+  "TerminalCombos": [
+    {
+      "DepartingTerminalID": 1,
+      "DepartingTerminalName": "Anacortes",
+      "ArrivingTerminalID": 13,
+      "ArrivingTerminalName": "Lopez Island",
+      "SailingNotes": "",
+      "Annotations": [
+        "This sailing will operate on Monday, January 19 (MLK Day) and Monday, February 16 (Presidents Day)"
+      ],
+      "Times": [
+        {
+          "DepartingTime": "/Date(1770905700000-0800)/",
+          "ArrivingTime": "/Date(1770909000000-0800)/",
+          "LoadingRule": 3,
+          "VesselID": 69,
+          "VesselName": "Samish",
+          "VesselHandicapAccessible": true,
+          "VesselPositionNum": 3,
+          "Routes": [
+            9
+          ],
+          "AnnotationIndexes": []
+        },
+        {
+          "DepartingTime": "/Date(1770919500000-0800)/",
+          "ArrivingTime": "/Date(1770922800000-0800)/",
+          "LoadingRule": 3,
+          "VesselID": 69,
+          "VesselName": "Samish",
+          "VesselHandicapAccessible": true,
+          "VesselPositionNum": 3,
+          "Routes": [
+            9
+          ],
+          "AnnotationIndexes": []
+        },
+        {
+          "DepartingTime": "/Date(1770933300000-0800)/",
+          "ArrivingTime": "/Date(1770936000000-0800)/",
+          "LoadingRule": 3,
+          "VesselID": 38,
+          "VesselName": "Yakima",
+          "VesselHandicapAccessible": true,
+          "VesselPositionNum": 2,
+          "Routes": [
+            9
+          ],
+          "AnnotationIndexes": [
+            0
+          ]
+        },
+        {
+          "DepartingTime": "/Date(1770942000000-0800)/",
+          "ArrivingTime": "/Date(1770945300000-0800)/",
+          "LoadingRule": 3,
+          "VesselID": 38,
+          "VesselName": "Yakima",
+          "VesselHandicapAccessible": true,
+          "VesselPositionNum": 2,
+          "Routes": [
+            9
+          ],
+          "AnnotationIndexes": []
+        },
+        {
+          "DepartingTime": "/Date(1770946500000-0800)/",
+          "ArrivingTime": "/Date(1770949800000-0800)/",
+          "LoadingRule": 3,
+          "VesselID": 69,
+          "VesselName": "Samish",
+          "VesselHandicapAccessible": true,
+          "VesselPositionNum": 3,
+          "Routes": [
+            9
+          ],
+          "AnnotationIndexes": []
+        },
+        {
+          "DepartingTime": "/Date(1770956100000-0800)/",
+          "ArrivingTime": "/Date(1770959400000-0800)/",
+          "LoadingRule": 3,
+          "VesselID": 38,
+          "VesselName": "Yakima",
+          "VesselHandicapAccessible": true,
+          "VesselPositionNum": 2,
+          "Routes": [
+            9
+          ],
+          "AnnotationIndexes": []
+        }
+      ],
+      "AnnotationsIVR": [
+        "This sailing will operate on Monday, January 19 (MLK Day) and Monday, February 16 (Presidents Day)"
+      ]
+    }
+  ]
+}

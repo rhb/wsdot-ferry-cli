@@ -1,0 +1,65 @@
+[
+  {
+    "TerminalID": 1,
+    "TerminalSubjectID": 111,
+    "RegionID": 1,
+    "TerminalName": "Anacortes",
+    "TerminalAbbrev": "ANA",
+    "SortSeq": 10,
+    "DepartingSpaces": [
+      {
+        "Departure": "/Date(1770651000000-0800)/",
+        "IsCancelled": false,
+        "VesselID": 38,
+        "VesselName": "Yakima",
+        "MaxSpaceCount": 139,
+        "SpaceForArrivalTerminals": [
+          {
+            "TerminalID": 1,
+            "TerminalName": "Anacortes -> Orcas Island -> Shaw Island -> Anacortes",
+            "VesselID": 38,
+            "VesselName": "Yakima",
+            "DisplayReservableSpace": true,
+            "ReservableSpaceCount": null,
+            "ReservableSpaceHexColor": "#888888",
+            "DisplayDriveUpSpace": true,
+            "DriveUpSpaceCount": 69,
+            "DriveUpSpaceHexColor": "#FFFF00",
+            "MaxSpaceCount": 139,
+            "ArrivalTerminalIDs": [
+              15,
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "Departure": "/Date(1770655200000-0800)/",
+        "IsCancelled": false,
+        "VesselID": 15,
+        "VesselName": "Issaquah",
+        "MaxSpaceCount": 120,
+        "SpaceForArrivalTerminals": [
+          {
+            "TerminalID": 1,
+            "TerminalName": "Anacortes -> Friday Harbor",
+            "VesselID": 15,
+            "VesselName": "Issaquah",
+            "DisplayReservableSpace": true,
+            "ReservableSpaceCount": null,
+            "ReservableSpaceHexColor": "#888888",
+            "DisplayDriveUpSpace": true,
+            "DriveUpSpaceCount": 83,
+            "DriveUpSpaceHexColor": "#00FF00",
+            "MaxSpaceCount": 120,
+            "ArrivalTerminalIDs": [
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "IsNoFareCollected": null,
+    "NoFareCollectedMsg": null
+  }
+]
