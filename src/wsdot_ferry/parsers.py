@@ -130,6 +130,7 @@ def parse_space_response(data: list[dict]) -> list[SpaceAvailability]:
                     reservable_color=res_color,
                     driveup_space=drv_count,
                     driveup_color=drv_color,
+                    max_space=max_space,
                     status_text=status,
                     is_cancelled=is_cancelled,
                     terminal_id=terminal_data.get("TerminalID", 0),

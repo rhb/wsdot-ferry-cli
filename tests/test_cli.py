@@ -66,6 +66,7 @@ def _sample_spaces():
             reservable_color="#00FF00",
             driveup_space=40,
             driveup_color="#00FF00",
+            max_space=139,
             status_text="Space Available",
         ),
     ]

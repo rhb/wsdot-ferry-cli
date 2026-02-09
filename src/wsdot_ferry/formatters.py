@@ -123,6 +123,7 @@ def format_space_table(spaces: list[SpaceAvailability]) -> str:
     table.add_column("Vessel", style="green")
     table.add_column("Reservable", justify="right")
     table.add_column("Drive-Up", justify="right")
+    table.add_column("Capacity", justify="right", style="dim")
     table.add_column("Status")
     for s in spaces:
         res_ind = color_indicator(s.reservable_color)
@@ -134,6 +135,7 @@ def format_space_table(spaces: list[SpaceAvailability]) -> str:
             s.vessel,
             f"{res_ind} {s.reservable_space}",
             f"{drv_ind} {s.driveup_space}",
+            str(s.max_space) if s.max_space else "-",
             status,
         )
     return _render(table)

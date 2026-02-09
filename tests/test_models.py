@@ -84,6 +84,7 @@ class TestSpaceAvailability:
             reservable_color="#00FF00",
             driveup_space=40,
             driveup_color="#00FF00",
+            max_space=139,
             status_text="Space Available",
         )
         assert sp.reservable_space == 85
@@ -100,6 +101,7 @@ class TestSpaceAvailability:
             reservable_color="#FF0000",
             driveup_space=0,
             driveup_color="#FF0000",
+            max_space=139,
             status_text="Cancelled",
             is_cancelled=True,
         )

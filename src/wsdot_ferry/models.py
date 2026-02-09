@@ -45,6 +45,7 @@ class SpaceAvailability:
     reservable_color: str
     driveup_space: int
     driveup_color: str
+    max_space: int
     status_text: str
     is_cancelled: bool = False
     terminal_id: int = 0
