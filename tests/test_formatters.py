@@ -100,6 +100,42 @@ class TestFormatVesselStatus:
         output = format_vessel_status([vessel])
         assert "12.5" in output
 
+    def test_in_transit_shows_eta(self):
+        vessel = _make_vessel(
+            at_dock=False,
+            eta=datetime(2026, 2, 12, 7, 30, tzinfo=PST),
+        )
+        output = format_vessel_status([vessel])
+        assert "7:30 AM" in output
+
+    def test_in_transit_late_shows_delay(self):
+        vessel = _make_vessel(
+            at_dock=False,
+            scheduled_departure=datetime(2026, 2, 12, 6, 0, tzinfo=PST),
+            left_dock=datetime(2026, 2, 12, 6, 5, tzinfo=PST),
+        )
+        output = format_vessel_status([vessel])
+        assert "5 min late" in output
+
+    def test_in_transit_on_time(self):
+        vessel = _make_vessel(
+            at_dock=False,
+            scheduled_departure=datetime(2026, 2, 12, 6, 0, tzinfo=PST),
+            left_dock=datetime(2026, 2, 12, 6, 0, tzinfo=PST),
+        )
+        output = format_vessel_status([vessel])
+        assert "On Time" in output
+
+    def test_at_dock_future_departure_on_time(self):
+        future = datetime(2099, 12, 31, 23, 59, tzinfo=PST)
+        vessel = _make_vessel(
+            at_dock=True,
+            speed=0,
+            scheduled_departure=future,
+        )
+        output = format_vessel_status([vessel])
+        assert "On Time" in output
+
 
 class TestFormatSpaceTable:
     def test_contains_destination(self):

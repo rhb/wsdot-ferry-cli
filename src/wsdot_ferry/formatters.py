@@ -1,3 +1,4 @@
+from datetime import datetime
 from io import StringIO
 
 from rich.console import Console
@@ -59,6 +60,31 @@ def format_schedule_table(sailings: list[Sailing]) -> str:
     return _render(table)
 
 
+def _vessel_eta_text(v: Vessel) -> str:
+    if not v.at_dock and v.in_service and v.eta:
+        return format_time_12hr(v.eta)
+    if v.at_dock and v.scheduled_departure:
+        return format_time_12hr(v.scheduled_departure)
+    return "-"
+
+
+def _vessel_delay_text(v: Vessel) -> tuple[str, str]:
+    """Return (text, style) for the delay column."""
+    if not v.at_dock and v.in_service:
+        if v.left_dock and v.scheduled_departure:
+            delay_min = (v.left_dock - v.scheduled_departure).total_seconds() / 60
+            if delay_min > 0:
+                return f"{int(delay_min)} min late", "red"
+            return "On Time", "green"
+        return "-", ""
+    if v.at_dock and v.scheduled_departure:
+        now = datetime.now(tz=v.scheduled_departure.tzinfo)
+        if now > v.scheduled_departure:
+            return "Delayed", "red"
+        return "On Time", "green"
+    return "-", ""
+
+
 def format_vessel_status(vessels: list[Vessel]) -> str:
     table = Table(title="Vessel Status")
     table.add_column("Vessel", style="green")
@@ -67,6 +93,8 @@ def format_vessel_status(vessels: list[Vessel]) -> str:
     table.add_column("To")
     table.add_column("Speed", style="cyan")
     table.add_column("Heading", style="dim")
+    table.add_column("ETA", style="cyan")
+    table.add_column("Delay")
     for v in vessels:
         if v.at_dock:
             status = "At Dock"
@@ -74,6 +102,7 @@ def format_vessel_status(vessels: list[Vessel]) -> str:
             status = "In Transit"
         else:
             status = "Out of Service"
+        delay_text, delay_style = _vessel_delay_text(v)
         table.add_row(
             v.name,
             status,
@@ -81,6 +110,8 @@ def format_vessel_status(vessels: list[Vessel]) -> str:
             v.arriving_terminal or "-",
             f"{v.speed} kn",
             f"{v.heading}°",
+            _vessel_eta_text(v),
+            f"[{delay_style}]{delay_text}[/{delay_style}]" if delay_style else delay_text,
         )
     return _render(table)
 

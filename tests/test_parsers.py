@@ -109,6 +109,17 @@ class TestParseVesselResponse:
         assert isinstance(samish.lat, float)
         assert isinstance(samish.lon, float)
 
+    def test_left_dock_parsed(self, vessels_fixture):
+        vessels = parse_vessel_response(vessels_fixture)
+        chimacum = next(v for v in vessels if v.name == "Chimacum")
+        assert chimacum.left_dock is not None
+        assert chimacum.left_dock.tzinfo is not None
+
+    def test_left_dock_none_when_at_dock(self, vessels_fixture):
+        vessels = parse_vessel_response(vessels_fixture)
+        issaquah = next(v for v in vessels if v.name == "Issaquah")
+        assert issaquah.left_dock is None
+
     def test_empty_response(self):
         vessels = parse_vessel_response([])
         assert vessels == []

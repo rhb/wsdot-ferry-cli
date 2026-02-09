@@ -32,6 +32,7 @@ class Vessel:
     route: str | None
     eta: datetime | None = None
     scheduled_departure: datetime | None = None
+    left_dock: datetime | None = None
 
 
 @dataclass

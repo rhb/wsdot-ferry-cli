@@ -88,6 +88,7 @@ def parse_vessel_response(data: list[dict]) -> list[Vessel]:
             route=routes[0] if routes else None,
             eta=parse_dotnet_date(v.get("Eta")),
             scheduled_departure=parse_dotnet_date(v.get("ScheduledDeparture")),
+            left_dock=parse_dotnet_date(v.get("LeftDock")),
         ))
     return vessels
 
