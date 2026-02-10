@@ -1,0 +1,13 @@
+{
+  "name": "WSDOT Ferry",
+  "description": "Claude Code plugin for Washington State Ferry information",
+  "publisher": {
+    "name": "Ryan Brown"
+  },
+  "plugins": [
+    {
+      "name": "wsdot-ferry",
+      "source": "."
+    }
+  ]
+}

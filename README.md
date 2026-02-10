@@ -10,16 +10,37 @@ Command-line tool for Washington State Ferries. Look up schedules, track vessels
 ## Installation
 
 ```bash
-pip install -e .
+pipx install git+https://github.com/rhb/wsdot-ferry-cli.git
+```
+
+Or with pip:
+
+```bash
+pip install git+https://github.com/rhb/wsdot-ferry-cli.git
 ```
 
 ## Configuration
 
-Set your WSDOT API key as an environment variable:
+Get a free API key at https://wsdot.wa.gov/traffic/api/ and set it as an environment variable:
 
 ```bash
 export WSDOT_API_KEY="your-api-key"
 ```
+
+Add this to your `~/.zshrc` or `~/.bashrc` to persist it.
+
+## Claude Code Skill
+
+This repo includes a Claude Code skill that lets you ask ferry questions in natural language (e.g. "is there space on the next ferry to Lopez?").
+
+### Install the plugin
+
+```bash
+/plugin marketplace add rhb/wsdot-ferry-cli
+/plugin install wsdot-ferry
+```
+
+Requires the `wsdot` CLI and `WSDOT_API_KEY` to be set up first (see above).
 
 ## Usage
 

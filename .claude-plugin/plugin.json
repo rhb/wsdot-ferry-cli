@@ -1,0 +1,8 @@
+{
+  "name": "wsdot-ferry",
+  "description": "Answer questions about Washington State Ferry schedules, vessel status, space availability, delays, and routes using the wsdot CLI",
+  "version": "1.0.0",
+  "author": {
+    "name": "Ryan Brown"
+  }
+}
